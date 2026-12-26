@@ -1,4 +1,3 @@
-
 import * as THREE from 'three';
 
 // STREET LEGENDS - First playable prototype
