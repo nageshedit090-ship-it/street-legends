@@ -1,1 +1,135 @@
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #game {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080b12;
+  font-family: Arial, sans-serif;
+  touch-action: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: white;
+  pointer-events: none;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.brand span {
+  color: #ff4b32;
+}
+
+.speed {
+  text-align: right;
+  text-shadow: 0 2px 8px #000;
+}
+
+.speed strong {
+  display: block;
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.speed small {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.message {
+  position: absolute;
+  z-index: 2;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #101722bb;
+  border: 1px solid #ffffff33;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  bottom: max(25px, env(safe-area-inset-bottom));
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.steering, .pedals {
+  display: flex;
+  gap: 12px;
+}
+
+.controls button {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  color: white;
+  background: #101b2bdd;
+  border: 2px solid #ffffff66;
+  font-weight: bold;
+  font-size: 17px;
+  touch-action: none;
+  user-select: none;
+}
+
+.controls button:active {
+  background: #ff4b32;
+  transform: scale(.94);
+}
+
+.controls .accelerate {
+  background: #d83c28dd;
+  width: 75px;
+  height: 75px;
+  font-size: 12px;
+}
+
+.controls .brake {
+  width: 65px;
+  height: 65px;
+  font-size: 11px;
+  background: #25364bdd;
+}
+
+@media (max-height: 420px) {
+  .controls { bottom: 8px; }
+  .controls button { width: 52px; height: 52px; }
+  .controls .accelerate { width: 60px; height: 60px; }
+}
+
